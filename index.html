@@ -5,17 +5,29 @@
     <meta name="google-site-verification" content="AbbGz-v4JLmwxc6TaKyjeeE1FF8n4GhFr3_ZS-kdSAQ" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mind Vault - Stateless Password Generator | 100% Offline</title>
+    <title>Mind Vault — Stateless Password Generator | 100% Offline</title>
     <meta name="description"
         content="Mind Vault generates unique SHA-256 passwords without storing them. Completely offline, no database, no cloud. Your passwords are calculated on-demand.">
     <meta name="keywords"
         content="stateless password generator, offline password manager, no cloud storage, SHA-256 encryption, deterministic passwords">
     <meta name="author" content="Guillermo Vélez">
-    <meta name="dateModified" content="2025-12-01">
+    <meta name="dateModified" content="2026-11-30">
+    <meta name="theme-color" content="#C81E51">
 
-    <link rel="stylesheet" href="bootstrap.min.css">
-    <link rel="stylesheet" href="styles.css">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mind Vault — Stateless Password Generator | 100% Offline">
+    <meta property="og:description"
+        content="The only password manager that doesn't manage passwords. Stateless. Offline. Unbreakable.">
+    <meta property="og:url" content="https://www.yourmindvault.com/">
+    <meta property="og:image" content="https://www.yourmindvault.com/mindvault_logo.png">
+
     <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 
     <script type="application/ld+json">
     {
@@ -62,540 +74,453 @@
       ]
     }
     </script>
-
-    <script>
-        function setLanguage(lang) {
-            // Ocultar ambos primero
-            document.getElementById('en').style.display = 'none';
-            document.getElementById('es').style.display = 'none';
-            
-            // Mostrar el seleccionado
-            document.getElementById(lang).style.display = 'block';
-            
-            // Actualizar atributo lang
-            document.documentElement.lang = lang;
-        }
-        window.onload = function () {
-            setLanguage('en'); // Inglés por defecto
-        };
-    </script>
 </head>
 
 <body>
-
-    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="#">
-                <img src="mindvault_logo.png" alt="Mind Vault Logo" width="33" height="33"
-                    class="d-inline-block align-text-top me-2">
-                MindVault
+    <!-- Header / Navigation -->
+    <header class="site-header">
+        <div class="container nav-inner">
+            <a class="brand-link" href="#">
+                <img src="mindvault_logo.png" alt="Mind Vault Logo" width="34" height="34">
+                <span>MindVault</span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-center">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#features">Features</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#how-it-works">How it Works</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">About Me</a>
-                    </li>
-                    <li class="nav-item ms-lg-2">
-                        <a href="https://github.com/guillermo377/MindVault" target="_blank"
-                            class="btn btn-dark btn-sm text-white">GitHub</a>
-                    </li>
-                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
-                        <span class="lang-selector">
-                            <a href="#" onclick="setLanguage('en'); return false;" class="text-decoration-none fw-bold">EN</a> |
-                            <a href="#" onclick="setLanguage('es'); return false;" class="text-decoration-none fw-bold">ES</a>
-                        </span>
-                    </li>
+
+            <nav class="nav-desktop" aria-label="Primary Navigation">
+                <ul class="nav-links">
+                    <li><a href="#features" data-i18n="nav.features">Features</a></li>
+                    <li><a href="#how-it-works" data-i18n="nav.howItWorks">How it Works</a></li>
+                    <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+                    <li><a href="#about" data-i18n="nav.about">About Me</a></li>
                 </ul>
-            </div>
+
+                <div class="nav-actions">
+                    <div class="lang-toggle" role="group" aria-label="Language selector">
+                        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+                        <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+                    </div>
+                    <a href="https://github.com/guillermo377/MindVault" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-dark btn-sm" id="nav-github-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                        </svg>
+                        <span data-i18n="nav.github">GitHub</span>
+                    </a>
+                </div>
+            </nav>
+
+            <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false"
+                aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+            </button>
         </div>
-    </nav>
+    </header>
 
-    <div id="en">
-        <div class="container-fluid bg-white border-bottom py-3">
-            <div class="container">
-                <p class="lead text-center mb-0">
-                    <strong>Mind Vault is a stateless password generator that creates unique SHA-256 passwords without
-                        storing them anywhere—no database, no cloud, 100% offline.</strong>
-                </p>
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+        <ul class="mobile-nav-links">
+            <li><a href="#features" data-i18n="nav.features">Features</a></li>
+            <li><a href="#how-it-works" data-i18n="nav.howItWorks">How it Works</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+            <li><a href="#about" data-i18n="nav.about">About Me</a></li>
+        </ul>
+        <div class="mobile-drawer-footer">
+            <div class="lang-toggle" role="group" aria-label="Language selector">
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+                <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
             </div>
+            <a href="https://github.com/guillermo377/MindVault" target="_blank" rel="noopener noreferrer"
+                class="btn btn-dark btn-sm">
+                <span data-i18n="nav.github">GitHub</span>
+            </a>
         </div>
-
-        <header class="py-5 text-center bg-light-gradient">
-            <div class="container py-5">
-                <h1 class="display-4 fw-bold text-dark mb-3">Your Mind is Your Fortress.</h1>
-                <p class="lead text-secondary mb-4">The only password manager that doesn't manage
-                    passwords.<br>Stateless. Offline. Unbreakable.</p>
-
-                <div class="d-flex justify-content-center gap-3">
-                    <a href="https://chromewebstore.google.com/detail/ilgpiblaihnmmfopahkcbbapijijpopc?utm_source=item-share-cb" target="_blank"
-                        class="btn btn-lg btn-primary rounded-pill px-4 fw-bold me-sm-3 mb-2"
-                        >Install for Chrome</a>
-                    <a href="https://github.com/guillermo377/MindVault"
-                        class="btn btn-outline-secondary btn-lg rounded-pill px-4">View Source Code</a>
-                </div>
-                <p class="text-muted mt-3 small">Version 1.0 • Free & Open Source</p>
-            </div>
-        </header>
-
-        <section id="features" class="py-5">
-            <div class="container">
-                <h2 class="text-center mb-5 text-dark">Why is Mind Vault More Secure Than Traditional Password Managers?
-                </h2>
-                <div class="row g-4">
-                    <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body text-center p-4">
-                                <h3 class="h4 text-primary mb-3">🚫 No Database</h3>
-                                <p class="card-text text-muted">Hackers can't steal what doesn't exist. We don't store
-                                    your passwords; we calculate them mathematically on the fly.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body text-center p-4">
-                                <h3 class="h4 text-primary mb-3">🔒 SHA-256 Encryption</h3>
-                                <p class="card-text text-muted">Military-grade cryptography ensures that your Master
-                                    Seed generates a unique, complex password for every site.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body text-center p-4">
-                                <h3 class="h4 text-primary mb-3">✈️ 100% Offline</h3>
-                                <p class="card-text text-muted">Mind Vault runs locally in your browser. No data ever
-                                    leaves your device. No cloud syncing required.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="how-it-works" class="py-5 bg-light">
-            <div class="container text-center">
-                <h2 class="mb-3 text-dark">How Does Mind Vault Generate Passwords Without Storing Them?</h2>
-                <p class="text-muted mb-5">It's simple determinism. Input the same seed and service, get the same
-                    password—every time, without saving anything.</p>
-
-                <h3 class="h5 mb-4">How to Use Mind Vault: 3 Simple Steps</h3>
-                <div class="row justify-content-center align-items-center g-4 mb-5">
-                    <div class="col-md-3">
-                        <div class="step-circle bg-dark text-white mx-auto mb-3">1</div>
-                        <h4 class="h6 fw-bold">Enter Master Seed</h4>
-                        <p class="small text-muted">Your secret phrase (only you know it).</p>
-                    </div>
-                    <div class="col-md-1 d-none d-md-block">
-                        <span class="display-6 text-primary">➡️</span>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="step-circle bg-dark text-white mx-auto mb-3">2</div>
-                        <h4 class="h6 fw-bold">Enter Service Name</h4>
-                        <p class="small text-muted">The domain of the website (e.g., "google.com").</p>
-                    </div>
-                    <div class="col-md-1 d-none d-md-block">
-                        <span class="display-6 text-primary">➡️</span>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="step-circle bg-dark text-white mx-auto mb-3">3</div>
-                        <h4 class="h6 fw-bold">Generate Hash</h4>
-                        <p class="small text-muted">Mind Vault calculates a unique password using SHA-256.</p>
-                    </div>
-                </div>
-
-                <hr class="my-5">
-
-                <h3 class="h5 mb-4">How Can I Use Different Security Levels for My Passwords?</h3>
-                <p class="text-muted fst-italic mb-5">You don't have to use the same Master Seed for everything. Create
-                    security tiers to limit exposure if a low-priority account is compromised:</p>
-
-                <div class="row justify-content-center g-4 mb-5">
-                    <div class="col-md-5">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body p-4 text-start">
-                                <h4 class="h5 mb-3 text-warning">⭐ Low Tier Security</h4>
-                                <p class="card-text text-muted">Use a <strong>simple seed</strong> (e.g., "movies") for
-                                    low-risk sites like Netflix, Newsletters, or Forums.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-5">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body p-4 text-start">
-                                <h4 class="h5 mb-3 text-success">👑 High Tier Security</h4>
-                                <p class="card-text text-muted">Use a <strong>complex seed</strong> (e.g.,
-                                    "MySafeBank$2025!") <strong>exclusively</strong> for high-value accounts like
-                                    Banking, Email, and Cloud Storage.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="alert alert-secondary d-inline-block text-start" role="alert">
-                    <strong>The Benefit?</strong> If you ever compromise your "leisure" seed, your high-tier accounts
-                    remain armored with a completely different, dedicated seed.
-                </div>
-            </div>
-        </section>
-
-        <section class="py-5">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-lg-8">
-                        <h2 class="text-center mb-4 fw-bold">Frequently Asked Questions (FAQ)</h2>
-                        
-                        <div class="accordion accordion-flush shadow-sm rounded" id="accordionFAQ-en">
-                            <div class="accordion-item">
-                                <h2 class="accordion-header" id="flush-headingOne-en">
-                                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne-en" aria-expanded="false" aria-controls="flush-collapseOne-en">
-                                        How does Mind Vault work without storing passwords?
-                                    </button>
-                                </h2>
-                                <div id="flush-collapseOne-en" class="accordion-collapse collapse" aria-labelledby="flush-headingOne-en" data-bs-parent="#accordionFAQ-en">
-                                    <div class="accordion-body text-muted">
-                                        Mind Vault uses deterministic password generation with SHA-256 encryption. You provide a master seed and service name, and it mathematically calculates the same unique password every time—without ever saving it.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="accordion-item">
-                                <h2 class="accordion-header" id="flush-headingTwo-en">
-                                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo-en" aria-expanded="false" aria-controls="flush-collapseTwo-en">
-                                        Is Mind Vault safe if it doesn't store passwords?
-                                    </button>
-                                </h2>
-                                <div id="flush-collapseTwo-en" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo-en" data-bs-parent="#accordionFAQ-en">
-                                    <div class="accordion-body text-muted">
-                                        Yes. Mind Vault is actually safer because there's no database to hack. Passwords are generated on-demand using cryptographic hashing (SHA-256), so even if someone accesses your device, they can't steal a password vault that doesn't exist.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="accordion-item">
-                                <h2 class="accordion-header" id="flush-headingThree-en">
-                                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree-en" aria-expanded="false" aria-controls="flush-collapseThree-en">
-                                        Can Mind Vault work completely offline?
-                                    </button>
-                                </h2>
-                                <div id="flush-collapseThree-en" class="accordion-collapse collapse" aria-labelledby="flush-headingThree-en" data-bs-parent="#accordionFAQ-en">
-                                    <div class="accordion-body text-muted">
-                                        Yes. Mind Vault runs 100% locally in your browser with no internet connection required. All password generation happens on your device using client-side JavaScript.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="accordion-item">
-                                <h2 class="accordion-header" id="flush-headingFour-en">
-                                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFour-en" aria-expanded="false" aria-controls="flush-collapseFour-en">
-                                        Why is a strong password necessary when I use Two-Factor Authentication (2FA)?
-                                    </button>
-                                </h2>
-                                <div id="flush-collapseFour-en" class="accordion-collapse collapse" aria-labelledby="flush-headingFour-en" data-bs-parent="#accordionFAQ-en">
-                                    <div class="accordion-body text-muted">
-                                        2FA methods (like SMS) can be vulnerable to phishing, SIM swapping, or interception. Your complex password is the crucial <strong>first line of defense</strong>. If a hacker compromises your 2FA, a weak password means instant access. Mind Vault ensures you always have an unbreakable base layer of security.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="accordion-item">
-                                <h2 class="accordion-header" id="flush-headingFive-en">
-                                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFive-en" aria-expanded="false" aria-controls="flush-collapseFive-en">
-                                        What are the risks of using Biometrics (Face ID/Fingerprint)?
-                                    </button>
-                                </h2>
-                                <div id="flush-collapseFive-en" class="accordion-collapse collapse" aria-labelledby="flush-headingFive-en" data-bs-parent="#accordionFAQ-en">
-                                    <div class="accordion-body text-muted">
-                                        Biometrics are convenient but suffer from a critical flaw: they cannot be changed. Advanced deepfake technology and sophisticated hardware can replicate facial or fingerprint data. If your biometric data is compromised, it is compromised forever. Mind Vault allows you to change your Master Seed instantly if you ever suspect a breach.
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="py-5">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-lg-10">
-                        <div class="card border-0 shadow-lg overflow-hidden">
-                            <div class="row g-0">
-                                <div class="col-md-4 bg-light d-flex align-items-center justify-content-center p-4">
-                                    <div class="profile-circle shadow-sm"
-                                        style="width: 150px; height: 150px; border-radius: 50%; background-color: #ddd; background-image: url('GuillermoRio.jpeg'); background-size: cover; background-position: center;">
-                                    </div>
-                                </div>
-                                <div class="col-md-8">
-                                    <div class="card-body p-5 text-start">
-                                        <h2 class="mb-4 text-dark">About the Developer</h2>
-                                        <p class="lead mb-3">Hi, I'm <strong>Guillermo Vélez</strong>,</p>
-                                        <p class="text-muted mb-3">I live in Barcelona (Spain) and with over 20 years of experience working in IT and systems architecture, I consider myself fortunate for the opportunities life has given me. My passion is to contribute to society in the only way I know and can: by creating solutions that make people's digital lives safer and easier.</p>
-                                        <p class="text-muted mb-4">I built <strong>Mind Vault</strong> because I believe privacy is a right, not a luxury product. I'm not doing this for profit; money is just a means to keep building useful tools. If this tool helps you protect your data, my goal is achieved.</p>
-                                        <div>
-                                            <a href="https://paypal.me/MindVaultDev" target="_blank"
-                                                class="btn btn-primary rounded-pill px-4 fw-bold">☕ Buy me a coffee</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
     </div>
 
-    <div id="es" style="display:none;">
-        
-        <div class="container-fluid bg-white border-bottom py-3">
-            <div class="container">
-                <p class="lead text-center mb-0">
-                    <strong>Mind Vault es un generador de contraseñas "stateless" (sin estado) que crea claves SHA-256 únicas sin almacenarlas en ningún lugar: sin base de datos, sin nube, 100% offline.</strong>
-                </p>
-            </div>
-        </div>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <span class="hero-eyebrow" data-i18n="hero.eyebrow">Stateless • Offline • Open Source</span>
+                    <h1 class="hero-title" data-i18n="hero.title">Your Mind is Your Fortress.</h1>
+                    <p class="hero-subtitle" data-i18n="hero.subtitle">The only password manager that doesn't manage passwords.</p>
+                    <p class="hero-summary" data-i18n="hero.summary">
+                        Mind Vault is a stateless password generator that creates unique SHA-256 passwords without storing them anywhere—no database, no cloud, 100% offline.
+                    </p>
 
-        <header class="py-5 text-center bg-light-gradient">
-            <div class="container py-5">
-                <h1 class="display-4 fw-bold text-dark mb-3">Tu Mente es Tu Fortaleza.</h1>
-                <p class="lead text-secondary mb-4">El único gestor de contraseñas que no gestiona contraseñas.<br>Sin
-                    estado. Desconectado. Inquebrantable.</p>
+                    <div class="hero-cta">
+                        <a href="https://chromewebstore.google.com/detail/ilgpiblaihnmmfopahkcbbapijijpopc?utm_source=item-share-cb"
+                            target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="hero-install-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10" />
+                                <circle cx="12" cy="12" r="4" />
+                                <line x1="21.17" y1="8" x2="12" y2="8" />
+                                <line x1="3.95" y1="6.06" x2="8.54" y2="14" />
+                                <line x1="10.88" y1="21.94" x2="15.46" y2="14" />
+                            </svg>
+                            <span data-i18n="hero.ctaInstall">Install for Chrome</span>
+                        </a>
+                        <a href="https://github.com/guillermo377/MindVault" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-secondary" id="hero-source-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="16 18 22 12 16 6" />
+                                <polyline points="8 6 2 12 8 18" />
+                            </svg>
+                            <span data-i18n="hero.ctaSource">View Source Code</span>
+                        </a>
+                    </div>
 
-                <div class="d-flex justify-content-center gap-3">
-                    <a href="https://chromewebstore.google.com/detail/ilgpiblaihnmmfopahkcbbapijijpopc?utm_source=item-share-cb" target="_blank"
-                        class="btn btn-lg btn-primary rounded-pill px-4 fw-bold me-sm-3 mb-2">Instalar para Chrome</a>
-                    <a href="https://github.com/guillermo377/MindVault"
-                        class="btn btn-outline-secondary btn-lg rounded-pill px-4">Ver Código Fuente</a>
+                    <p class="hero-meta" data-i18n="hero.meta">Version 1.0 • Free & Open Source (GPLv3)</p>
                 </div>
-                <p class="text-muted mt-3 small">Versión 1.0 • Gratis y de Código Abierto</p>
-            </div>
-        </header>
 
-        <section id="features-es" class="py-5">
+                <!-- Hero Deterministic Architecture Card -->
+                <aside class="hero-visual" aria-label="Mind Vault deterministic flow preview">
+                    <div class="hero-visual-header">
+                        <div class="hero-visual-brand">
+                            <img src="mindvault_logo.png" alt="" width="26" height="26">
+                            <span>MindVault</span>
+                        </div>
+                        <span class="status-tag" data-i18n="hero.cardStatus">100% Offline</span>
+                    </div>
+
+                    <div class="vault-flow">
+                        <div class="vault-field">
+                            <span class="vault-field-label" data-i18n="hero.cardSeedLabel">Master Seed (In Your Head)</span>
+                            <span class="vault-field-value">MySafeBank$2025!</span>
+                        </div>
+
+                        <div class="vault-field">
+                            <span class="vault-field-label" data-i18n="hero.cardServiceLabel">Service Domain</span>
+                            <span class="vault-field-value">github.com</span>
+                        </div>
+
+                        <div class="vault-divider">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <polyline points="19 12 12 19 5 12" />
+                            </svg>
+                            <span>SHA-256(seed, service)</span>
+                        </div>
+
+                        <div class="vault-output">
+                            <span class="vault-field-label" data-i18n="hero.cardHashLabel">Deterministic SHA-256 Output</span>
+                            <span class="vault-field-value">8f4c9a2e1b7d...e304a1c9</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual-footer">
+                        <span data-i18n="hero.cardFooterLeft">0 bytes stored</span>
+                        <span data-i18n="hero.cardFooterRight">No cloud sync</span>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="section">
             <div class="container">
-                <h2 class="text-center mb-5 text-dark">¿Por Qué Confiar en Mind Vault?</h2>
-                <div class="row g-4">
-                    <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body text-center p-4">
-                                <h3 class="h4 text-primary mb-3">🚫 Sin Base de Datos</h3>
-                                <p class="card-text text-muted">Los hackers no pueden robar lo que no existe. No
-                                    almacenamos tus contraseñas; las calculamos matemáticamente sobre la marcha.</p>
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="features.title">Why is Mind Vault More Secure Than Traditional Password Managers?</h2>
+                    <p class="section-subtitle" data-i18n="features.subtitle">Traditional vaults are high-value targets. Mind Vault eliminates the vault altogether.</p>
+                </div>
+
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                                <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5" />
+                                <line x1="2" y1="2" x2="22" y2="22" />
+                            </svg>
+                        </div>
+                        <h3 data-i18n="features.f1Title">No Database</h3>
+                        <p data-i18n="features.f1Desc">Hackers can't steal what doesn't exist. We don't store your passwords; we calculate them mathematically on the fly.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                        </div>
+                        <h3 data-i18n="features.f2Title">SHA-256 Cryptography</h3>
+                        <p data-i18n="features.f2Desc">Military-grade cryptographic hashing ensures that your Master Seed generates a unique, complex password for every site.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="icon-badge" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <path d="m9 12 2 2 4-4" />
+                            </svg>
+                        </div>
+                        <h3 data-i18n="features.f3Title">100% Offline</h3>
+                        <p data-i18n="features.f3Desc">Mind Vault runs locally in your browser. No data ever leaves your device. No cloud syncing required.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works + Interactive Demo + Security Tiers -->
+        <section id="how-it-works" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="how.title">How Does Mind Vault Generate Passwords Without Storing Them?</h2>
+                    <p class="section-subtitle" data-i18n="how.subtitle">It's simple determinism. Input the same seed and service, get the same password—every time, without saving anything.</p>
+                </div>
+
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <span class="step-number">1</span>
+                        <h3 data-i18n="how.s1Title">Enter Master Seed</h3>
+                        <p data-i18n="how.s1Desc">Your secret phrase (only you know it).</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-number">2</span>
+                        <h3 data-i18n="how.s2Title">Enter Service Name</h3>
+                        <p data-i18n="how.s2Desc">The domain of the website (e.g., "google.com").</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-number">3</span>
+                        <h3 data-i18n="how.s3Title">Generate Hash</h3>
+                        <p data-i18n="how.s3Desc">Mind Vault calculates a unique password using SHA-256.</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Determinism Lab -->
+                <div class="demo-box" id="determinism-demo">
+                    <div class="demo-header">
+                        <h3 class="demo-title" data-i18n="demo.title">Try Determinism Live (SHA-256)</h3>
+                        <span class="demo-badge" data-i18n="demo.badge">Runs Locally in Browser</span>
+                    </div>
+
+                    <div class="demo-inputs">
+                        <div class="input-group">
+                            <label for="demo-seed" data-i18n="demo.seedLabel">Test Master Seed</label>
+                            <div class="input-wrap">
+                                <input type="password" id="demo-seed" value="correct-horse-battery" autocomplete="off">
+                                <button type="button" class="toggle-vis-btn" id="demo-toggle-vis" aria-label="Show seed">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                        <circle cx="12" cy="12" r="3" />
+                                    </svg>
+                                </button>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body text-center p-4">
-                                <h3 class="h4 text-primary mb-3">🔒 Cifrado SHA-256</h3>
-                                <p class="card-text text-muted">Criptografía de grado militar que asegura que tu Semilla
-                                    Maestra genera una contraseña única y compleja para cada sitio.</p>
-                            </div>
+                        <div class="input-group">
+                            <label for="demo-service" data-i18n="demo.serviceLabel">Service Domain</label>
+                            <input type="text" id="demo-service" value="google.com" autocomplete="off">
                         </div>
                     </div>
-                    <div class="col-md-4">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body text-center p-4">
-                                <h3 class="h4 text-primary mb-3">✈️ 100% Desconectado</h3>
-                                <p class="card-text text-muted">Mind Vault se ejecuta localmente en tu navegador. Ningún
-                                    dato abandona tu dispositivo. No se requiere sincronización en la nube.</p>
-                            </div>
+
+                    <div class="demo-result">
+                        <div>
+                            <span class="demo-result-label" data-i18n="demo.outputLabel">Generated SHA-256 Digest</span>
+                            <code class="demo-result-hash" id="demo-output">—</code>
+                        </div>
+                        <button type="button" class="demo-copy-btn" id="demo-copy-btn">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                            </svg>
+                            <span data-i18n="demo.copy">Copy</span>
+                        </button>
+                    </div>
+                    <p class="demo-note" data-i18n="demo.note">
+                        Change either input and watch the hash transform completely. Re-enter the same values anytime to reproduce the exact same result—zero storage required.
+                    </p>
+                </div>
+
+                <!-- Security Tiers -->
+                <div class="tiers-header">
+                    <h3 data-i18n="tiers.title">How Can I Use Different Security Levels for My Passwords?</h3>
+                    <p data-i18n="tiers.subtitle">You don't have to use the same Master Seed for everything. Create security tiers to limit exposure if a low-priority account is compromised:</p>
+                </div>
+
+                <div class="tiers-grid">
+                    <div class="tier-card tier-card--low">
+                        <span class="tier-badge tier-badge--low">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                            </svg>
+                            <span data-i18n="tiers.lowBadge">Low Tier Security</span>
+                        </span>
+                        <p data-i18n="tiers.lowDesc">Use a <strong>simple seed</strong> (e.g., <code>movies</code>) for low-risk sites like Netflix, Newsletters, or Forums.</p>
+                    </div>
+
+                    <div class="tier-card tier-card--high">
+                        <span class="tier-badge tier-badge--high">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                            <span data-i18n="tiers.highBadge">High Tier Security</span>
+                        </span>
+                        <p data-i18n="tiers.highDesc">Use a <strong>complex seed</strong> (e.g., <code>MySafeBank$2025!</code>) <strong>exclusively</strong> for high-value accounts like Banking, Email, and Cloud Storage.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-callout" role="note" data-i18n="tiers.benefit">
+                    <strong>The Benefit?</strong> If you ever compromise your "leisure" seed, your high-tier accounts remain armored with a completely different, dedicated seed.
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="faq.title">Frequently Asked Questions</h2>
+                    <p class="section-subtitle" data-i18n="faq.subtitle">Everything you need to know about stateless password generation.</p>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a1">
+                            <span data-i18n="faq.q1">How does Mind Vault work without storing passwords?</span>
+                            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </button>
+                        <div class="faq-answer" id="faq-a1" hidden data-i18n="faq.a1">
+                            Mind Vault uses deterministic password generation with SHA-256 encryption. You provide a master seed and service name, and it mathematically calculates the same unique password every time—without ever saving it.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a2">
+                            <span data-i18n="faq.q2">Is Mind Vault safe if it doesn't store passwords?</span>
+                            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </button>
+                        <div class="faq-answer" id="faq-a2" hidden data-i18n="faq.a2">
+                            Yes. Mind Vault is actually safer because there's no database to hack. Passwords are generated on-demand using cryptographic hashing (SHA-256), so even if someone accesses your device, they can't steal a password vault that doesn't exist.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a3">
+                            <span data-i18n="faq.q3">Can Mind Vault work completely offline?</span>
+                            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </button>
+                        <div class="faq-answer" id="faq-a3" hidden data-i18n="faq.a3">
+                            Yes. Mind Vault runs 100% locally in your browser with no internet connection required. All password generation happens on your device using client-side JavaScript.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a4">
+                            <span data-i18n="faq.q4">Why is a strong password necessary when I use Two-Factor Authentication (2FA)?</span>
+                            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </button>
+                        <div class="faq-answer" id="faq-a4" hidden data-i18n="faq.a4">
+                            2FA methods (like SMS) can be vulnerable to phishing, SIM swapping, or interception. Your complex password is the crucial <strong>first line of defense</strong>. If a hacker compromises your 2FA, a weak password means instant access. Mind Vault ensures you always have an unbreakable base layer of security.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a5">
+                            <span data-i18n="faq.q5">What are the risks of using Biometrics (Face ID / Fingerprint)?</span>
+                            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </button>
+                        <div class="faq-answer" id="faq-a5" hidden data-i18n="faq.a5">
+                            Biometrics are convenient but suffer from a critical flaw: they cannot be changed. Advanced deepfake technology and sophisticated hardware can replicate facial or fingerprint data. If your biometric data is compromised, it is compromised forever. Mind Vault allows you to change your Master Seed instantly if you ever suspect a breach.
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="how-it-works-es" class="py-5 bg-light">
-            <div class="container text-center">
-                <h2 class="mb-3 text-dark">Las Matemáticas Detrás de la Magia</h2>
-                <p class="text-muted mb-5">Es un simple determinismo. Ingresa la misma semilla y servicio, obtén la
-                    misma contraseña.</p>
-
-                <h3 class="h5 mb-4">Cómo Usar Mind Vault (Esquema)</h3>
-                <div class="row justify-content-center align-items-center g-4 mb-5">
-                    <div class="col-md-3">
-                        <div class="step-circle bg-dark text-white mx-auto mb-3">1</div>
-                        <h4 class="h6 fw-bold">Ingresa Semilla Maestra</h4>
-                        <p class="small text-muted">Tu frase secreta (solo tú la conoces).</p>
-                    </div>
-                    <div class="col-md-1 d-none d-md-block">
-                        <span class="display-6 text-primary">➡️</span>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="step-circle bg-dark text-white mx-auto mb-3">2</div>
-                        <h4 class="h6 fw-bold">Ingresa Nombre del Servicio</h4>
-                        <p class="small text-muted">El dominio del sitio web (ej: "google.com").</p>
-                    </div>
-                    <div class="col-md-1 d-none d-md-block">
-                        <span class="display-6 text-primary">➡️</span>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="step-circle bg-dark text-white mx-auto mb-3">3</div>
-                        <h4 class="h6 fw-bold">Generar Hash</h4>
-                        <p class="small text-muted">Mind Vault calcula una contraseña única usando SHA-256.</p>
-                    </div>
-                </div>
-
-                <hr class="my-5">
-                
-                <h3 class="h5 mb-4">¿Cómo Puedo Usar Diferentes Niveles de Seguridad?</h3>
-                <p class="text-muted fst-italic mb-5">No tienes que usar la misma Semilla Maestra para todo. Crea niveles de seguridad para limitar la exposición si una cuenta de baja prioridad se ve comprometida:</p>
-
-                <div class="row justify-content-center g-4 mb-5">
-                    <div class="col-md-5">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body p-4 text-start">
-                                <h4 class="h5 mb-3 text-warning">⭐ Nivel de Seguridad Bajo</h4>
-                                <p class="card-text text-muted">Usa una <strong>semilla simple</strong> (ej: "peliculas") para sitios de bajo riesgo como Netflix, Boletines o Foros.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-5">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body p-4 text-start">
-                                <h4 class="h5 mb-3 text-success">👑 Nivel de Seguridad Alto</h4>
-                                <p class="card-text text-muted">Usa una <strong>semilla compleja</strong> (ej: "MiBancoSeguro$2025!") <strong>exclusivamente</strong> para cuentas de alto valor como Banca, Correo Electrónico y Almacenamiento en la Nube.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="alert alert-secondary d-inline-block text-start" role="alert">
-                    <strong>¿El Beneficio?</strong> Si alguna vez comprometes tu semilla de "ocio", tus cuentas de nivel alto seguirán blindadas con una semilla completamente diferente y dedicada.
-                </div>
-            </div>
-        </section>
-
-        <section class="py-5">
+        <!-- About the Developer -->
+        <section id="about" class="section section-alt">
             <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-lg-8">
-                        <h2 class="text-center mb-4 fw-bold">Preguntas Frecuentes (FAQ)</h2>
-                        <div class="accordion accordion-flush shadow-sm rounded" id="accordionFAQ-es">
-                            <div class="accordion-item">
-                                <h2 class="accordion-header" id="flush-headingOne-es">
-                                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne-es" aria-expanded="false" aria-controls="flush-collapseOne-es">
-                                        ¿Cómo funciona Mind Vault sin guardar contraseñas?
-                                    </button>
-                                </h2>
-                                <div id="flush-collapseOne-es" class="accordion-collapse collapse" aria-labelledby="flush-headingOne-es" data-bs-parent="#accordionFAQ-es">
-                                    <div class="accordion-body text-muted">
-                                        Mind Vault utiliza generación de contraseñas determinista con cifrado SHA-256. Proporcionas una semilla maestra y un nombre de servicio, y calcula matemáticamente la misma contraseña única cada vez, sin guardarla nunca.
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="accordion-item">
-                                <h2 class="accordion-header" id="flush-headingTwo-es">
-                                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo-es" aria-expanded="false" aria-controls="flush-collapseTwo-es">
-                                        ¿Es seguro si no guarda contraseñas?
-                                    </button>
-                                </h2>
-                                <div id="flush-collapseTwo-es" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo-es" data-bs-parent="#accordionFAQ-es">
-                                    <div class="accordion-body text-muted">
-                                        Sí. Mind Vault es de hecho más seguro porque no hay una base de datos que hackear. Las contraseñas se generan bajo demanda usando hashing criptográfico (SHA-256), por lo que incluso si alguien accede a tu dispositivo, no puede robar una bóveda de contraseñas que no existe.
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="accordion-item">
-                                <h2 class="accordion-header" id="flush-headingThree-es">
-                                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree-es" aria-expanded="false" aria-controls="flush-collapseThree-es">
-                                        ¿Puede Mind Vault funcionar completamente offline?
-                                    </button>
-                                </h2>
-                                <div id="flush-collapseThree-es" class="accordion-collapse collapse" aria-labelledby="flush-headingThree-es" data-bs-parent="#accordionFAQ-es">
-                                    <div class="accordion-body text-muted">
-                                        Sí. Mind Vault se ejecuta 100% localmente en tu navegador sin requerir conexión a internet. Toda la generación de contraseñas ocurre en tu dispositivo usando JavaScript del lado del cliente.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="accordion-item">
-                                <h2 class="accordion-header" id="flush-headingFour-es">
-                                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFour-es" aria-expanded="false" aria-controls="flush-collapseFour-es">
-                                        ¿Por qué es necesaria una contraseña fuerte si uso Autenticación de Dos Factores (2FA)?
-                                    </button>
-                                </h2>
-                                <div id="flush-collapseFour-es" class="accordion-collapse collapse" aria-labelledby="flush-headingFour-es" data-bs-parent="#accordionFAQ-es">
-                                    <div class="accordion-body text-muted">
-                                        Los métodos 2FA (como el SMS) son vulnerables a phishing, SIM swapping o intercepción. Tu contraseña compleja es la <strong>primera línea de defensa</strong> crucial. Si un atacante compromete tu 2FA, una contraseña débil significa acceso instantáneo. Mind Vault te proporciona una base de seguridad inquebrantable.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="accordion-item">
-                                <h2 class="accordion-header" id="flush-headingFive-es">
-                                    <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFive-es" aria-expanded="false" aria-controls="flush-collapseFive-es">
-                                        ¿Cuáles son los riesgos de usar Datos Biométricos (Face ID/Huella)?
-                                    </button>
-                                </h2>
-                                <div id="flush-collapseFive-es" class="accordion-collapse collapse" aria-labelledby="flush-headingFive-es" data-bs-parent="#accordionFAQ-es">
-                                    <div class="accordion-body text-muted">
-                                        Los datos biométricos son convenientes, pero tienen una falla crítica: no se pueden cambiar. La tecnología deepfake avanzada y el hardware sofisticado pueden replicar datos faciales o huellas dactilares. Si tu dato biométrico se ve comprometido, lo está para siempre. Mind Vault te permite cambiar tu Semilla Maestra instantáneamente si sospechas una brecha.
-                                    </div>
-                                </div>
-                            </div>
+                <div class="about-card">
+                    <div class="about-media">
+                        <img src="GuillermoRio.jpeg" alt="Guillermo Vélez" class="about-avatar" width="156" height="156">
+                        <h3 class="about-name">Guillermo Vélez</h3>
+                        <p class="about-role" data-i18n="about.role">IT & Systems Architect • Barcelona</p>
+                    </div>
+                    <div class="about-content">
+                        <h2 data-i18n="about.title">About the Developer</h2>
+                        <p class="about-lead" data-i18n="about.lead">Hi, I'm <strong>Guillermo Vélez</strong>,</p>
+                        <p data-i18n="about.p1">
+                            I live in Barcelona (Spain) and with over 20 years of experience working in IT and systems architecture, I consider myself fortunate for the opportunities life has given me. My passion is to contribute to society in the only way I know and can: by creating solutions that make people's digital lives safer and easier.
+                        </p>
+                        <p data-i18n="about.p2">
+                            I built <strong>Mind Vault</strong> because I believe privacy is a right, not a luxury product. I'm not doing this for profit; money is just a means to keep building useful tools. If this tool helps you protect your data, my goal is achieved.
+                        </p>
+                        <div class="about-actions">
+                            <a href="https://paypal.me/MindVaultDev" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-primary" id="about-coffee-btn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+                                    <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                                    <line x1="6" y1="1" x2="6" y2="4" />
+                                    <line x1="10" y1="1" x2="10" y2="4" />
+                                    <line x1="14" y1="1" x2="14" y2="4" />
+                                </svg>
+                                <span data-i18n="about.coffee">Buy me a coffee</span>
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
+    </main>
 
-        <section id="about-es" class="py-5">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-lg-10">
-                        <div class="card border-0 shadow-lg overflow-hidden">
-                            <div class="row g-0">
-                                <div class="col-md-4 bg-light d-flex align-items-center justify-content-center p-4">
-                                    <div class="profile-circle shadow-sm"
-                                        style="width: 150px; height: 150px; border-radius: 50%; background-color: #ddd; background-image: url('GuillermoRio.jpeg'); background-size: cover; background-position: center;">
-                                    </div>
-                                </div>
-                                <div class="col-md-8">
-                                    <div class="card-body p-5 text-start">
-                                        <h2 class="mb-4 text-dark">Sobre el Desarrollador</h2>
-                                        <p class="lead mb-3">Hola, soy <strong>Guillermo Vélez</strong>,</p>
-                                        <p class="text-muted mb-3">Vivo en Barcelona (España) y con más de 20 años de experiencia trabajando en IT y arquitectura de sistemas, me considero afortunado por las oportunidades que la vida me ha dado. Mi pasión es contribuir a la sociedad de la única forma que se y puedo: creando soluciones que hagan las vidas digitales de las personas más seguras y fáciles.</p>
-                                        <p class="text-muted mb-4">Construí <strong>Mind Vault</strong> porque creo que la privacidad es un derecho, no un producto de lujo. No hago esto con fines de lucro; el dinero es solo un medio para seguir construyendo herramientas útiles. Si esta herramienta te ayuda a proteger tus datos, mi objetivo está cumplido.</p>
-                                        <div>
-                                            <a href="https://paypal.me/MindVaultDev" target="_blank"
-                                                class="btn btn-primary rounded-pill px-4 fw-bold">☕ Invítame un café</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="mindvault_logo.png" alt="" width="28" height="28">
+                <span>MindVault</span>
             </div>
-        </section>
-    </div>
 
-    <footer class="bg-dark text-light py-4 text-center">
-        <div class="container">
-            <p class="mb-2">&copy; 2025 Mind Vault. Open Source (GPLv3).</p>
-            <p class="mb-0">
-                <a href="https://github.com/guillermo377/MindVault/blob/main/PRIVACY.md"
-                    class="text-secondary text-decoration-none">Privacy Policy</a>
-            </p>
+            <p class="footer-copy" data-i18n="footer.copy">© 2025 Mind Vault. Open Source (GPLv3).</p>
+
+            <div class="footer-links">
+                <a href="https://chromewebstore.google.com/detail/ilgpiblaihnmmfopahkcbbapijijpopc?utm_source=item-share-cb"
+                    target="_blank" rel="noopener noreferrer" data-i18n="footer.chrome">Chrome Web Store</a>
+                <a href="https://github.com/guillermo377/MindVault" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://github.com/guillermo377/MindVault/blob/main/PRIVACY.md" target="_blank"
+                    rel="noopener noreferrer" data-i18n="footer.privacy">Privacy Policy</a>
+            </div>
         </div>
     </footer>
 
-    <script src="bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
 </body>
-
 
 </html>
