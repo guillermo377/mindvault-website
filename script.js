@@ -18,6 +18,7 @@
             'hero.subtitle': "The only password manager that doesn't manage passwords.",
             'hero.summary': 'Mind Vault is a stateless password generator that creates unique SHA-256 passwords without storing them anywhere—no database, no cloud, 100% offline.',
             'hero.ctaInstall': 'Install for Chrome',
+            'hero.ctaAndroid': 'Test Android App (Beta)',
             'hero.ctaSource': 'View Source Code',
             'hero.meta': 'Version 1.0 • Free & Open Source (GPLv3)',
             'hero.cardStatus': '100% Offline',
@@ -84,7 +85,8 @@
 
             'footer.copy': '© 2025 Mind Vault. Open Source (GPLv3).',
             'footer.privacy': 'Privacy Policy',
-            'footer.chrome': 'Chrome Web Store'
+            'footer.chrome': 'Chrome Web Store',
+            'footer.android': 'Android Beta'
         },
         es: {
             'nav.features': 'Características',
@@ -98,6 +100,7 @@
             'hero.subtitle': 'El único gestor de contraseñas que no gestiona contraseñas.',
             'hero.summary': 'Mind Vault es un generador de contraseñas "stateless" (sin estado) que crea claves SHA-256 únicas sin almacenarlas en ningún lugar: sin base de datos, sin nube, 100% offline.',
             'hero.ctaInstall': 'Instalar para Chrome',
+            'hero.ctaAndroid': 'Probar App Android (Beta)',
             'hero.ctaSource': 'Ver Código Fuente',
             'hero.meta': 'Versión 1.0 • Gratis y de Código Abierto (GPLv3)',
             'hero.cardStatus': '100% Offline',
@@ -164,7 +167,8 @@
 
             'footer.copy': '© 2025 Mind Vault. Código Abierto (GPLv3).',
             'footer.privacy': 'Política de Privacidad',
-            'footer.chrome': 'Chrome Web Store'
+            'footer.chrome': 'Chrome Web Store',
+            'footer.android': 'Android Beta'
         }
     };
 
