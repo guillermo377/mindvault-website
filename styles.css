@@ -393,8 +393,19 @@ button {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
     margin-bottom: 20px;
+}
+
+.hero-cta .btn {
+    padding: 11px 16px;
+    font-size: 0.85rem;
+    gap: 7px;
+}
+
+.hero-cta .btn svg {
+    width: 15px;
+    height: 15px;
 }
 
 .hero-meta {
